@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark Gray */
+            color: #F3F4F6; /* Light Gray */
+        }
+        .card {
+            transition: all 0.3s ease-in-out;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .card .front, .card .back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 0.6s ease;
+        }
+        .card .back {
+            transform: rotateY(180deg);
+        }
+        .card.flipped .front {
+            transform: rotateY(-180deg);
+        }
+        .card.flipped .back {
+            transform: rotateY(0deg);
+        }
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .category-humanities { border-left-color: #FBBF24; /* Amber */ }
+        .category-science { border-left-color: #38BDF8; /* Sky Blue */ }
+        .category-law { border-left-color: #A78BFA; /* Violet */ }
+        
+        .btn-filter {
+            transition: all 0.2s ease;
+        }
+        .btn-filter.active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .highlight {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 10px 20px rgba(251, 191, 36, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2">Knowledge Explorer</h1>
+            <p class="text-lg text-gray-400">Explore topics in Humanities, Science, and Law.</p>
+        </header>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button id="filter-all" class="btn-filter active bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-full" data-filter="all">All Topics</button>
+            <button class="btn-filter bg-amber-500 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded-full" data-filter="Humanities">Humanities</button>
+            <button class="btn-filter bg-sky-500 hover:bg-sky-400 text-white font-bold py-2 px-4 rounded-full" data-filter="Science">Science</button>
+            <button class="btn-filter bg-violet-500 hover:bg-violet-400 text-white font-bold py-2 px-4 rounded-full" data-filter="Law">Law</button>
+            <button id="random-btn" class="bg-teal-500 hover:bg-teal-400 text-white font-bold py-2 px-4 rounded-full">Surprise Me!</button>
+        </div>
+
+        <main id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Topic cards will be injected here by JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const topics = [
+            // Humanities
+            { title: 'Descartes vs Santayana ("skepticism")', category: 'Humanities', description: 'A philosophical comparison between René Descartes\' methodological skepticism (doubting everything to find certainty) and George Santayana\'s naturalistic skepticism (accepting the limits of human knowledge).' },
+            { title: '"Sentimentality" in high/lowbrow literature', category: 'Humanities', description: 'A literary criticism topic debating whether excessive emotion (sentimentality) is an artistic flaw, often associated with "lowbrow" fiction, or if it can be used effectively in "highbrow" literature.' },
+            { title: 'Duke Ellington ensemble strategies', category: 'Humanities', description: 'The unique compositional and arrangement techniques of jazz legend Duke Ellington, known for writing music tailored to the individual sounds of his musicians (the "Ellington effect").' },
+            { title: 'Paule Marshall (novelist)', category: 'Humanities', description: 'An acclaimed American author whose work explores themes of identity, migration, and belonging, particularly for Black women of the African diaspora, connecting Caribbean and US cultures.' },
+            { title: 'Avant-garde writing styles (model reader)', category: 'Humanities', description: 'An exploration of experimental literature that defies conventional narrative, and how it demands a more active and sophisticated "model reader" to interpret its meaning.' },
+            { title: 'Whig history (Herbert Butterfield)', category: 'Humanities', description: 'A term coined by historian Herbert Butterfield critiquing the historical approach that interprets the past as an inevitable march of progress towards the present, often judging past events by modern standards.' },
+            { title: 'Alice Munro\'s "Dear Life"', category: 'Humanities', description: 'A 2012 short story collection by Nobel laureate Alice Munro, renowned for her psychologically deep and realistic portrayals of life and complex female protagonists in rural Ontario.' },
+            { title: 'Thomas Pringle/Mary Prince', category: 'Humanities', description: 'The collaboration between Mary Prince, an enslaved woman, and Thomas Pringle, an abolitionist who edited and published her 1831 autobiography, a powerful tool for the anti-slavery movement.' },
+            { title: 'John Outterbridge\'s assemblage art', category: 'Humanities', description: 'The work of an African American artist celebrated for his "assemblage" sculptures made from found objects, often exploring themes of African American history, community, and cultural memory.' },
+            { title: 'Dworkin\'s philosophy of paternalism', category: 'Humanities', description: 'Philosopher Gerald Dworkin\'s analysis of paternalism (interfering with a person\'s autonomy for their own good), arguing it can be justified to prevent people from making irrational, irreversible decisions.' },
+            { title: 'Native American archaeology and Indigenous people', category: 'Humanities', description: 'The ethical shift in archaeology from studying Indigenous cultures without consent to a modern approach emphasizing collaboration, repatriation of artifacts, and respecting Indigenous perspectives.' },
+            { title: 'Mali\'s post-dictatorship democracy (Sunjata Keita)', category: 'Humanities', description: 'A historical topic exploring how the legacy of the 13th-century Mali Empire and its founder, Sunjata Keita, are invoked in modern Mali\'s struggles with democracy.' },
+            { title: 'Native American Sovereignty (UN treaty)', category: 'Humanities', description: 'The legal and political concept of sovereignty for Native American nations, often discussed in relation to the UN Declaration on the Rights of Indigenous Peoples (UNDRIP).' },
+            { title: 'Inca using knots (khipus) for records', category: 'Humanities', description: 'The use of the khipu (or quipu), a device of knotted strings, by the Inca Empire for numerical accounting, such as tax records, with ongoing debate about whether it was also a form of writing.' },
+            
+            // Science
+            { title: 'Eukaryotes and Prokaryotes', category: 'Science', description: 'A fundamental biological distinction. Prokaryotes (e.g., bacteria) are simple cells lacking a nucleus. Eukaryotes (e.g., plants, animals) have complex cells with a nucleus and other organelles.' },
+            { title: 'Commercial fishing effects on populations', category: 'Science', description: 'Examines the ecological impact of large-scale fishing, including overfishing, bycatch (accidental capture of non-target species), and damage to marine ecosystems.' },
+            { title: 'Invasive/native species', category: 'Science', description: 'An ecological concept contrasting native species with invasive species, which are introduced from elsewhere and cause harm by out-competing native organisms.' },
+            { title: 'Plants adapt to other plants', category: 'Science', description: 'The complex interactions between plants, including competition for resources and allelopathy (where one plant releases chemicals to inhibit others\' growth).' },
+            { title: 'Toxic "mad honey" (Greeks/Romans/Pliny)', category: 'Science', description: 'A type of honey containing neurotoxins from rhododendron nectar. Historical accounts from ancient Rome and Greece describe its use as both a poison and a recreational drug.' },
+            { title: 'Violent movies = violent children', category: 'Science', description: 'A long-standing debate in psychology questioning if there is a causal link between exposure to media violence and aggressive behavior in children, struggling to separate correlation from causation.' },
+            { title: 'Marlene Zuk and hominid evolution', category: 'Science', description: 'Evolutionary biologist Marlene Zuk\'s critique of "Paleo lifestyle" concepts, arguing that human evolution did not stop in the Paleolithic era and that we continue to adapt to modern life.' },
+            { title: 'Darwin and gene plasticity', category: 'Science', description: 'Connects Darwin\'s foundational ideas of adaptation to the modern concept of gene plasticity, where a single genotype can produce different traits in response to the environment.' },
+            { title: 'GMO food/crop labeling', category: 'Science', description: 'The socio-scientific debate over labeling Genetically Modified Organisms (GMOs). While scientifically considered safe, the debate centers on consumer rights and transparency.' },
+            { title: 'Operationalism vs theory in physics', category: 'Science', description: 'A philosophy of science debate on whether scientific concepts are defined only by the procedures used to measure them (operationalism) or by abstract, underlying theories.' },
+            { title: 'Open collaboration: replicating psych studies', category: 'Science', description: 'Addresses the "replication crisis" in psychology, leading to a push for "open science" practices like data sharing and collaboration to ensure findings are robust and reliable.' },
+            { title: 'Rights of natural things (rivers/forests)', category: 'Science', description: 'An environmental law concept ("Rights of Nature") proposing that natural entities like rivers and forests should be granted legal personhood to be defended in court.' },
+            { title: 'Sources of water on the moon (Chandrayaan-1)', category: 'Science', description: 'India\'s Chandrayaan-1 lunar orbiter provided the first definitive evidence of water molecules on the Moon\'s surface, crucial for the possibility of future lunar bases.' },
+            { title: 'Hydrogen cars vs Planet Formation', category: 'Science', description: 'A dual topic: 1) Hydrogen fuel cell cars (zero-emission tech with infrastructure challenges). 2) How rocky inner planets and outer gas giants formed through accretion in the early solar system.' },
+
+            // Law
+            { title: 'CITES treaty fail to protect endangered species', category: 'Law', description: 'A debate on the effectiveness of CITES, a treaty regulating trade in endangered species. Critics argue loopholes and poor enforcement allow illegal trafficking to continue.' },
+            { title: 'Evolution of charities (nonprofits to pub policy)', category: 'Law', description: 'Traces the changing role of charities from private philanthropy to large-scale organizations that actively try to influence public policy to address root causes of social problems.' },
+            { title: 'Rent control law after WWII', category: 'Law', description: 'The history and economic debate surrounding rent control laws implemented after WWII to address housing shortages, and their effects on housing supply and affordability.' },
+            { title: 'Religious displays on gov property', category: 'Law', description: 'A US First Amendment issue over whether displays like the Ten Commandments in a courthouse are permissible history or an unconstitutional government endorsement of religion.' },
+            { title: 'Jury dock boxes (seating layout for defendants)', category: 'Law', description: 'The debate on whether placing a defendant in an enclosed "dock" during a trial (common in the UK) prejudices the jury by physically implying guilt.' },
+            { title: 'Double-jeopardy and repeat offenders', category: 'Law', description: 'The legal debate on whether imposing harsher sentences on repeat offenders violates the double jeopardy principle by re-punishing for past crimes.' },
+            { title: 'Medical simulations vs actual patients', category: 'Law', description: 'An ethical and legal topic in medical training, balancing the safety benefits of using simulations against the irreplaceable experience of working with actual patients.' },
+            { title: 'Monopolies vs Free Trade', category: 'Law', description: 'A core topic in antitrust law contrasting a market dominated by a single seller (monopoly) with a system of free trade and competition. Antitrust laws aim to prevent monopolies.' },
+            { title: 'History and morality in laws (1897 and 1945)', category: 'Law', description: 'How law reflects and shapes morality, contrasting the era of legalized segregation (circa 1897) with the post-WWII era of international human rights law (circa 1945).' }
+        ];
+
+        const grid = document.getElementById('topics-grid');
+        const filterButtons = document.querySelectorAll('.btn-filter');
+        const randomBtn = document.getElementById('random-btn');
+        let currentFilter = 'all';
+        let cards = [];
+
+        // --- Create and inject cards into the DOM ---
+        function createCards() {
+            topics.forEach(topic => {
+                const cardElement = document.createElement('div');
+                cardElement.className = `card-container h-64`;
+                cardElement.dataset.category = topic.category;
+
+                const categoryClass = `category-${topic.category.toLowerCase()}`;
+                
+                cardElement.innerHTML = `
+                    <div class="card relative w-full h-full cursor-pointer">
+                        <!-- Front of the card -->
+                        <div class="front absolute w-full h-full bg-gray-800 rounded-lg shadow-lg border-l-4 ${categoryClass} p-5 flex flex-col justify-center items-center text-center">
+                            <h3 class="text-xl font-bold text-white">${topic.title}</h3>
+                        </div>
+                        <!-- Back of the card -->
+                        <div class="back absolute w-full h-full bg-gray-700 rounded-lg shadow-lg border-l-4 ${categoryClass} p-5 overflow-y-auto">
+                            <div class="card-content">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-2">${topic.title}</h4>
+                                    <p class="text-gray-300 text-sm">${topic.description}</p>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-4 text-center">Click to flip back</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(cardElement);
+                cards.push(cardElement);
+
+                // Add click event to flip the card
+                cardElement.querySelector('.card').addEventListener('click', () => {
+                    cardElement.querySelector('.card').classList.toggle('flipped');
+                });
+            });
+        }
+
+        // --- Filter logic ---
+        function filterTopics(filter) {
+            currentFilter = filter;
+            cards.forEach(card => {
+                const cardCategory = card.dataset.category;
+                const shouldShow = filter === 'all' || cardCategory === filter;
+                
+                card.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+                if (shouldShow) {
+                    card.style.transform = 'scale(1)';
+                    card.style.opacity = '1';
+                    card.style.display = 'block';
+                } else {
+                    card.style.transform = 'scale(0.9)';
+                    card.style.opacity = '0';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+
+            // Update active button style
+            filterButtons.forEach(button => {
+                if (button.dataset.filter === filter) {
+                    button.classList.add('active', 'shadow-lg');
+                } else {
+                    button.classList.remove('active', 'shadow-lg');
+                }
+            });
+        }
+        
+        // --- Randomizer logic ---
+        function pickRandomTopic() {
+            // Get topics that are currently visible
+            const visibleCards = cards.filter(card => {
+                return currentFilter === 'all' || card.dataset.category === currentFilter;
+            });
+
+            if (visibleCards.length === 0) return;
+
+            // Remove previous highlight
+            const currentlyHighlighted = document.querySelector('.highlight');
+            if (currentlyHighlighted) {
+                currentlyHighlighted.classList.remove('highlight');
+            }
+
+            // Pick a random card
+            const randomCard = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+            
+            // Highlight and scroll to it
+            randomCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                randomCard.classList.add('highlight');
+                // Flip it if it's not already
+                if (!randomCard.querySelector('.card').classList.contains('flipped')) {
+                    randomCard.querySelector('.card').classList.add('flipped');
+                }
+            }, 500); // Wait for scroll to finish
+        }
+
+        // --- Event Listeners ---
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => filterTopics(button.dataset.filter));
+        });
+        
+        randomBtn.addEventListener('click', pickRandomTopic);
+
+        // --- Initial Load ---
+        createCards();
+    </script>
+</body>
+</html>
