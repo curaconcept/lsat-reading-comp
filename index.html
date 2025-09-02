@@ -63,7 +63,7 @@
     <div class="max-w-7xl mx-auto">
         <header class="text-center mb-8">
             <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2">Knowledge Explorer</h1>
-            <p class="text-lg text-gray-400">Explore topics in Humanities, Science, and Law.</p>
+            <p class="text-lg text-gray-400">Explore topics in Humanities, Science, and Law for September 2025.</p>
         </header>
 
         <div class="flex flex-wrap justify-center gap-3 mb-8">
@@ -82,26 +82,25 @@
     <script>
         const topics = [
             // Humanities
-            { title: 'Descartes vs Santayana ("skepticism")', category: 'Humanities', description: 'A philosophical comparison between René Descartes\' methodological skepticism (doubting everything to find certainty) and George Santayana\'s naturalistic skepticism (accepting the limits of human knowledge).' },
-            { title: '"Sentimentality" in high/lowbrow literature', category: 'Humanities', description: 'A literary criticism topic debating whether excessive emotion (sentimentality) is an artistic flaw, often associated with "lowbrow" fiction, or if it can be used effectively in "highbrow" literature.' },
+            { title: '"Sentimentality" and emotions in literature', category: 'Humanities', description: 'A literary criticism topic debating whether excessive emotion (sentimentality) is an artistic flaw, often associated with "lowbrow" fiction, or if it can be used effectively in "highbrow" literature.' },
             { title: 'Duke Ellington ensemble strategies', category: 'Humanities', description: 'The unique compositional and arrangement techniques of jazz legend Duke Ellington, known for writing music tailored to the individual sounds of his musicians (the "Ellington effect").' },
             { title: 'Paule Marshall (novelist)', category: 'Humanities', description: 'An acclaimed American author whose work explores themes of identity, migration, and belonging, particularly for Black women of the African diaspora, connecting Caribbean and US cultures.' },
-            { title: 'Avant-garde writing styles (model reader)', category: 'Humanities', description: 'An exploration of experimental literature that defies conventional narrative, and how it demands a more active and sophisticated "model reader" to interpret its meaning.' },
-            { title: 'Whig history (Herbert Butterfield)', category: 'Humanities', description: 'A term coined by historian Herbert Butterfield critiquing the historical approach that interprets the past as an inevitable march of progress towards the present, often judging past events by modern standards.' },
+            { title: 'Narrative and avant-garde fiction (model reader)', category: 'Humanities', description: 'An exploration of experimental literature that defies conventional narrative, and how it demands a more active and sophisticated "model reader" to interpret its meaning.' },
+            { title: 'Whig history (Herbert Butterfield)', category: 'Humanities', description: 'A term coined by historian Herbert Butterfield critiquing the historical approach that interprets the past as an inevitable march of progress towards the present.' },
             { title: 'Alice Munro\'s "Dear Life"', category: 'Humanities', description: 'A 2012 short story collection by Nobel laureate Alice Munro, renowned for her psychologically deep and realistic portrayals of life and complex female protagonists in rural Ontario.' },
             { title: 'Thomas Pringle/Mary Prince', category: 'Humanities', description: 'The collaboration between Mary Prince, an enslaved woman, and Thomas Pringle, an abolitionist who edited and published her 1831 autobiography, a powerful tool for the anti-slavery movement.' },
-            { title: 'John Outterbridge\'s assemblage art', category: 'Humanities', description: 'The work of an African American artist celebrated for his "assemblage" sculptures made from found objects, often exploring themes of African American history, community, and cultural memory.' },
-            { title: 'Dworkin\'s philosophy of paternalism', category: 'Humanities', description: 'Philosopher Gerald Dworkin\'s analysis of paternalism (interfering with a person\'s autonomy for their own good), arguing it can be justified to prevent people from making irrational, irreversible decisions.' },
-            { title: 'Native American archaeology and Indigenous people', category: 'Humanities', description: 'The ethical shift in archaeology from studying Indigenous cultures without consent to a modern approach emphasizing collaboration, repatriation of artifacts, and respecting Indigenous perspectives.' },
+            { title: 'John Outterbridge\'s assemblage art (pillars)', category: 'Humanities', description: 'The work of an African American artist celebrated for his "assemblage" sculptures made from found objects, including his distinctive pillar-like forms, often exploring themes of African American history.' },
+            { title: 'Adam Smith (myth of the barter economy)', category: 'Humanities', description: 'A critique of Adam Smith\'s theory that economies evolved from barter to money. Anthropologists argue that credit and social currencies, not barter, were the primary means of early exchange.'},
+            { title: 'Borges\' "Pierre Menard, Author of the Quixote"', category: 'Humanities', description: 'A famous short story exploring authorship, meaning, and context through a fictional writer who decides to compose—not copy, but create anew—Cervantes\' Don Quixote.'},
+            { title: 'Juliet Schor\'s thesis on the work week', category: 'Humanities', description: 'Economist Juliet Schor\'s argument that Americans are overworked and that reducing the standard work week could improve well-being and economic sustainability.'},
+            { title: 'Dworkin\'s philosophy of paternalism', category: 'Humanities', description: 'Philosopher Gerald Dworkin\'s analysis of paternalism (interfering with a person\'s autonomy for their own good), arguing it can be justified to prevent irrational, irreversible decisions.' },
             { title: 'Mali\'s post-dictatorship democracy (Sunjata Keita)', category: 'Humanities', description: 'A historical topic exploring how the legacy of the 13th-century Mali Empire and its founder, Sunjata Keita, are invoked in modern Mali\'s struggles with democracy.' },
-            { title: 'Native American Sovereignty (UN treaty)', category: 'Humanities', description: 'The legal and political concept of sovereignty for Native American nations, often discussed in relation to the UN Declaration on the Rights of Indigenous Peoples (UNDRIP).' },
+            { title: 'Native American sovereignty (UN treaty)', category: 'Humanities', description: 'The legal and political concept of sovereignty for Native American nations, often discussed in relation to the UN Declaration on the Rights of Indigenous Peoples (UNDRIP).' },
             { title: 'Inca using knots (khipus) for records', category: 'Humanities', description: 'The use of the khipu (or quipu), a device of knotted strings, by the Inca Empire for numerical accounting, such as tax records, with ongoing debate about whether it was also a form of writing.' },
             
             // Science
-            { title: 'Eukaryotes and Prokaryotes', category: 'Science', description: 'A fundamental biological distinction. Prokaryotes (e.g., bacteria) are simple cells lacking a nucleus. Eukaryotes (e.g., plants, animals) have complex cells with a nucleus and other organelles.' },
             { title: 'Commercial fishing effects on populations', category: 'Science', description: 'Examines the ecological impact of large-scale fishing, including overfishing, bycatch (accidental capture of non-target species), and damage to marine ecosystems.' },
-            { title: 'Invasive/native species', category: 'Science', description: 'An ecological concept contrasting native species with invasive species, which are introduced from elsewhere and cause harm by out-competing native organisms.' },
-            { title: 'Plants adapt to other plants', category: 'Science', description: 'The complex interactions between plants, including competition for resources and allelopathy (where one plant releases chemicals to inhibit others\' growth).' },
+            { title: 'Invasive/native species: how plants adapt', category: 'Science', description: 'An ecological concept contrasting native species with invasive species, and how plants adapt to competition with other plants (grass vs. non-grass) through strategies like allelopathy.' },
             { title: 'Toxic "mad honey" (Greeks/Romans/Pliny)', category: 'Science', description: 'A type of honey containing neurotoxins from rhododendron nectar. Historical accounts from ancient Rome and Greece describe its use as both a poison and a recreational drug.' },
             { title: 'Violent movies = violent children', category: 'Science', description: 'A long-standing debate in psychology questioning if there is a causal link between exposure to media violence and aggressive behavior in children, struggling to separate correlation from causation.' },
             { title: 'Marlene Zuk and hominid evolution', category: 'Science', description: 'Evolutionary biologist Marlene Zuk\'s critique of "Paleo lifestyle" concepts, arguing that human evolution did not stop in the Paleolithic era and that we continue to adapt to modern life.' },
@@ -111,17 +110,16 @@
             { title: 'Open collaboration: replicating psych studies', category: 'Science', description: 'Addresses the "replication crisis" in psychology, leading to a push for "open science" practices like data sharing and collaboration to ensure findings are robust and reliable.' },
             { title: 'Rights of natural things (rivers/forests)', category: 'Science', description: 'An environmental law concept ("Rights of Nature") proposing that natural entities like rivers and forests should be granted legal personhood to be defended in court.' },
             { title: 'Sources of water on the moon (Chandrayaan-1)', category: 'Science', description: 'India\'s Chandrayaan-1 lunar orbiter provided the first definitive evidence of water molecules on the Moon\'s surface, crucial for the possibility of future lunar bases.' },
-            { title: 'Hydrogen cars vs Planet Formation', category: 'Science', description: 'A dual topic: 1) Hydrogen fuel cell cars (zero-emission tech with infrastructure challenges). 2) How rocky inner planets and outer gas giants formed through accretion in the early solar system.' },
-
+            { title: 'Hydrogen fuel cell cars', category: 'Science', description: 'Technology using hydrogen gas to power an electric motor. Pros include zero tailpipe emissions, but cons include high cost and lack of refueling infrastructure.'},
+            { title: 'Gas giants vs inner rocky planets (core formation)', category: 'Science', description: 'Describes the formation of our solar system, where small, rocky planets formed close to the sun and massive gas giants formed farther out through a process of accretion.'},
+            
             // Law
-            { title: 'CITES treaty fail to protect endangered species', category: 'Law', description: 'A debate on the effectiveness of CITES, a treaty regulating trade in endangered species. Critics argue loopholes and poor enforcement allow illegal trafficking to continue.' },
             { title: 'Evolution of charities (nonprofits to pub policy)', category: 'Law', description: 'Traces the changing role of charities from private philanthropy to large-scale organizations that actively try to influence public policy to address root causes of social problems.' },
-            { title: 'Rent control law after WWII', category: 'Law', description: 'The history and economic debate surrounding rent control laws implemented after WWII to address housing shortages, and their effects on housing supply and affordability.' },
-            { title: 'Religious displays on gov property', category: 'Law', description: 'A US First Amendment issue over whether displays like the Ten Commandments in a courthouse are permissible history or an unconstitutional government endorsement of religion.' },
-            { title: 'Jury dock boxes (seating layout for defendants)', category: 'Law', description: 'The debate on whether placing a defendant in an enclosed "dock" during a trial (common in the UK) prejudices the jury by physically implying guilt.' },
-            { title: 'Double-jeopardy and repeat offenders', category: 'Law', description: 'The legal debate on whether imposing harsher sentences on repeat offenders violates the double jeopardy principle by re-punishing for past crimes.' },
+            { title: 'Rent control law before/after WWII', category: 'Law', description: 'The history and economic debate surrounding rent control laws implemented after WWII to address housing shortages, and their effects on housing supply and affordability.' },
+            { title: 'Courthouses, Trials, Juries: Religious displays', category: 'Law', description: 'A US First Amendment issue over whether displays like the Ten Commandments on government property are permissible history or an unconstitutional government endorsement of religion.' },
+            { title: 'Jury dock boxes (seating layout for defendants) UK/US', category: 'Law', description: 'The debate on whether placing a defendant in an enclosed "dock" during a trial (common in the UK) prejudices the jury by physically implying guilt.' },
+            { title: 'Double-jeopardy punishment for repeat offenders', category: 'Law', description: 'The legal debate on whether imposing harsher sentences on repeat offenders violates the double jeopardy principle by re-punishing for past crimes.' },
             { title: 'Medical simulations vs actual patients', category: 'Law', description: 'An ethical and legal topic in medical training, balancing the safety benefits of using simulations against the irreplaceable experience of working with actual patients.' },
-            { title: 'Monopolies vs Free Trade', category: 'Law', description: 'A core topic in antitrust law contrasting a market dominated by a single seller (monopoly) with a system of free trade and competition. Antitrust laws aim to prevent monopolies.' },
             { title: 'History and morality in laws (1897 and 1945)', category: 'Law', description: 'How law reflects and shapes morality, contrasting the era of legalized segregation (circa 1897) with the post-WWII era of international human rights law (circa 1945).' }
         ];
 
@@ -238,3 +236,4 @@
     </script>
 </body>
 </html>
+
